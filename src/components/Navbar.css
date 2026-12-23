@@ -1,0 +1,529 @@
+/* =========================================
+   ROOT / BRAND VARS — LIGHT & WARM
+   ========================================= */
+:root {
+  --nav-bg: #fdfaf5;
+  --nav-bg-scrolled: rgba(253, 250, 245, 0.88);
+  --nav-gold: #d4af37;
+  --nav-gold-soft: #e6c87a;
+  --nav-gold-deep: #b8941f;
+  --nav-ink: #1a120b;
+  --nav-ink-soft: #3d2f22;
+  --nav-text: #3d2f22;
+  --nav-text-muted: #8a7c6a;
+  --nav-border: rgba(212, 175, 55, 0.22);
+  --nav-border-soft: rgba(26, 18, 11, 0.06);
+  --nav-shadow-sm: 0 2px 10px rgba(26, 18, 11, 0.06);
+  --nav-shadow-md: 0 10px 30px rgba(26, 18, 11, 0.09), 0 2px 6px rgba(26, 18, 11, 0.04);
+  --nav-shadow-lg: 0 18px 44px rgba(26, 18, 11, 0.14), 0 6px 14px rgba(26, 18, 11, 0.06);
+  --nav-gold-glow: 0 8px 28px rgba(212, 175, 55, 0.35);
+  --nav-transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --nav-transition-fast: all 0.22s ease;
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* =========================================
+   NAVBAR SHELL
+   ========================================= */
+.site-nav {
+  background: var(--nav-bg);
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--nav-border-soft);
+  transition: var(--nav-transition);
+  z-index: 1030;
+  box-shadow: var(--nav-shadow-sm);
+}
+
+.site-nav.is-scrolled {
+  background: var(--nav-bg-scrolled);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid var(--nav-border);
+  box-shadow: var(--nav-shadow-md);
+  padding: 0.5rem 0;
+}
+
+.nav-container {
+  max-width: 1280px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* =========================================
+   BRAND LOCKUP + LOGO + TITLE
+   ========================================= */
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.35rem;
+  border-radius: 12px;
+  transition: var(--nav-transition);
+  text-decoration: none !important;
+  position: relative;
+}
+
+.brand-lockup:hover {
+  transform: translateY(-1px);
+  background: rgba(212, 175, 55, 0.06);
+}
+
+/* Logo with soft gold halo */
+.brand-logo-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff 0%, #fbf5e6 100%);
+  box-shadow:
+    var(--nav-shadow-sm),
+    inset 0 0 0 1px rgba(212, 175, 55, 0.18);
+  transition: var(--nav-transition);
+}
+
+.brand-lockup:hover .brand-logo-wrap {
+  box-shadow:
+    var(--nav-gold-glow),
+    inset 0 0 0 1px rgba(212, 175, 55, 0.35);
+  transform: rotate(-3deg);
+}
+
+/* Soft pulsing glow ring behind logo */
+.brand-logo-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.28), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.brand-lockup:hover .brand-logo-wrap::before {
+  opacity: 1;
+}
+
+.brand-logo {
+  height: 32px;
+  width: 32px;
+  object-fit: contain;
+  display: block;
+  transition: var(--nav-transition);
+}
+
+.site-nav.is-scrolled .brand-logo-wrap {
+  width: 40px;
+  height: 40px;
+}
+.site-nav.is-scrolled .brand-logo {
+  height: 28px;
+  width: 28px;
+}
+
+/* Divider between logo and brand text */
+.brand-divider {
+  display: block;
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--nav-border) 50%,
+    transparent 100%
+  );
+  transition: var(--nav-transition);
+}
+
+/* Brand text (stacked name) */
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  font-family: var(--font-serif);
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--nav-ink);
+  transition: var(--nav-transition);
+}
+
+.brand-sub {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: var(--nav-gold-deep);
+  margin-top: 0.28rem;
+  transition: var(--nav-transition);
+}
+
+.brand-lockup:hover .brand-name {
+  color: var(--nav-gold-deep);
+}
+.brand-lockup:hover .brand-sub {
+  letter-spacing: 0.36em;
+}
+
+/* Hide brand text on very small screens (logo only) */
+@media (max-width: 400px) {
+  .brand-divider,
+  .brand-text {
+    display: none;
+  }
+}
+
+/* =========================================
+   CUSTOM HAMBURGER
+   ========================================= */
+.custom-toggler {
+  border: 1px solid var(--nav-border);
+  background: #fff;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 46px;
+  height: 42px;
+  transition: var(--nav-transition);
+  box-shadow: var(--nav-shadow-sm);
+}
+
+.custom-toggler:hover {
+  border-color: var(--nav-gold);
+  box-shadow: var(--nav-gold-glow);
+  transform: translateY(-1px);
+}
+
+.custom-toggler:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3), var(--nav-shadow-sm) !important;
+}
+
+.hamburger-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--nav-gold-deep), var(--nav-gold));
+  border-radius: 2px;
+  transition: var(--nav-transition);
+  transform-origin: center;
+}
+
+.custom-toggler.is-active {
+  background: linear-gradient(135deg, var(--nav-gold-soft), var(--nav-gold));
+  border-color: transparent;
+}
+
+.custom-toggler.is-active .hamburger-line {
+  background: var(--nav-ink);
+}
+
+.custom-toggler.is-active .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.custom-toggler.is-active .hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.custom-toggler.is-active .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================
+   NAV LINKS
+   ========================================= */
+.nav-links-wrap {
+  gap: 0.35rem;
+  padding-top: 0.9rem;
+}
+
+@media (min-width: 992px) {
+  .nav-links-wrap {
+    gap: 0.35rem;
+    padding-top: 0;
+  }
+}
+
+.fancy-link {
+  position: relative;
+  color: var(--nav-text) !important;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.6rem 0.95rem !important;
+  transition: var(--nav-transition-fast);
+  border-radius: 8px;
+}
+
+.fancy-link span {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+/* Animated gold underline */
+.fancy-link span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--nav-gold), var(--nav-gold-deep));
+  border-radius: 2px;
+  transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+}
+
+/* Soft gold wash on hover */
+.fancy-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(230, 200, 122, 0.15), rgba(212, 175, 55, 0.08));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+
+.fancy-link:hover {
+  color: var(--nav-gold-deep) !important;
+}
+
+.fancy-link:hover::before {
+  opacity: 1;
+}
+
+.fancy-link:hover span::after {
+  width: 100%;
+}
+
+/* Mobile link style */
+@media (max-width: 991.98px) {
+  .fancy-link {
+    padding: 0.9rem 0.75rem !important;
+    font-size: 1.02rem;
+    border-bottom: 1px solid var(--nav-border-soft);
+    border-radius: 0;
+  }
+  .fancy-link::before {
+    display: none;
+  }
+  .fancy-link span::after {
+    display: none;
+  }
+}
+
+/* =========================================
+   GOLD CTA BUTTON — with shine sweep
+   ========================================= */
+.btn-gold-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.72rem 1.55rem;
+  margin-top: 0.85rem;
+  border-radius: 50px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--nav-ink) !important;
+  background: linear-gradient(135deg, var(--nav-gold-soft) 0%, var(--nav-gold) 100%);
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: var(--nav-transition);
+  box-shadow:
+    0 6px 20px rgba(212, 175, 55, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+  white-space: nowrap;
+  isolation: isolate;
+}
+
+/* Shine sweep animation */
+.btn-gold-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transition: left 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: -1;
+}
+
+.btn-gold-cta:hover::before {
+  left: 100%;
+}
+
+.btn-gold-cta i {
+  font-size: 0.85em;
+  transition: transform 0.3s ease;
+}
+
+.btn-gold-cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 30px rgba(212, 175, 55, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  background: linear-gradient(135deg, #f2db92 0%, var(--nav-gold) 100%);
+  color: var(--nav-ink) !important;
+}
+
+.btn-gold-cta:hover i {
+  transform: translate(2px, -2px);
+}
+
+.btn-gold-cta:focus {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(212, 175, 55, 0.35),
+    0 6px 20px rgba(212, 175, 55, 0.35) !important;
+}
+
+.btn-gold-cta:active {
+  transform: translateY(0);
+}
+
+@media (min-width: 992px) {
+  .btn-gold-cta {
+    margin-top: 0;
+    margin-left: 0.75rem;
+  }
+}
+
+/* Full-width on mobile */
+@media (max-width: 991.98px) {
+  .btn-gold-cta {
+    width: 100%;
+    padding: 0.95rem 1.5rem;
+    font-size: 1rem;
+    margin-top: 1.15rem;
+  }
+}
+
+/* =========================================
+   MOBILE COLLAPSE PANEL
+   ========================================= */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background: #fff;
+    margin: 0.85rem -1.25rem 0;
+    padding: 1.1rem 1.5rem 1.5rem;
+    border-top: 1px solid var(--nav-border);
+    border-radius: 0 0 16px 16px;
+    box-shadow: var(--nav-shadow-lg);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
+
+  .navbar-collapse.show {
+    animation: slideDown 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* =========================================
+   LOGO FLOAT ANIMATION (subtle, on hover only)
+   ========================================= */
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.brand-lockup:hover .brand-logo {
+  animation: logoFloat 1.6s ease-in-out infinite;
+}
+
+/* =========================================
+   REDUCED MOTION SUPPORT
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   HEAVY PREMIUM SHADOWS — Refined
+   ========================================= */
+
+.site-nav {
+  /* Default state — subtle but present */
+  box-shadow:
+    0 1px 0 rgba(26, 18, 11, 0.04),
+    0 2px 8px rgba(26, 18, 11, 0.04),
+    0 8px 24px rgba(26, 18, 11, 0.06);
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.site-nav.is-scrolled {
+  /* Scrolled state — heavier, multi-layered */
+  background: rgba(253, 250, 245, 0.94);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow:
+    /* Gold underline accent */
+    0 1px 0 rgba(212, 175, 55, 0.15),
+    /* Tight shadow */
+    0 2px 6px rgba(26, 18, 11, 0.06),
+    /* Medium depth */
+    0 12px 28px rgba(26, 18, 11, 0.10),
+    /* Deep, diffuse shadow */
+    0 24px 56px rgba(26, 18, 11, 0.08),
+    /* Very soft wide glow */
+    0 40px 80px -20px rgba(212, 175, 55, 0.06);
+  padding: 0.5rem 0;
+}
+
+.site-nav.is-scrolled {
+  background: rgba(253, 250, 245, 0.96);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow:
+    0 1px 0 rgba(212, 175, 55, 0.2),
+    0 4px 8px rgba(26, 18, 11, 0.08),
+    0 16px 32px rgba(26, 18, 11, 0.12),
+    0 32px 72px rgba(26, 18, 11, 0.10),
+    0 56px 100px -20px rgba(212, 175, 55, 0.1);
+  padding: 0.5rem 0;
+}

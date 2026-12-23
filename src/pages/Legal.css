@@ -1,0 +1,311 @@
+/* =========================================
+   LEGAL PAGES — Premium Warm / Gold Theme
+   ========================================= */
+:root {
+  --legal-bg: #faf7f2;
+  --legal-bg-soft: #f3ede2;
+  --legal-ink: #1a120b;
+  --legal-ink-soft: #3d2f22;
+  --legal-text: #5c4d3c;
+  --legal-text-muted: #8a7c6a;
+  --legal-gold: #d4af37;
+  --legal-gold-soft: #e6c87a;
+  --legal-gold-deep: #b8941f;
+  --legal-line: rgba(26, 18, 11, 0.08);
+  --legal-shadow-sm: 0 4px 14px rgba(26, 18, 11, 0.06);
+  --legal-font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --legal-font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --legal-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* =========================================
+   PAGE SHELL
+   ========================================= */
+.legal-page {
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(230, 200, 122, 0.1), transparent 55%),
+    var(--legal-bg);
+  min-height: 70vh;
+  padding: 3.5rem 0 5rem;
+}
+
+.legal-container {
+  max-width: 880px;
+}
+
+/* =========================================
+   BACK LINK
+   ========================================= */
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--legal-font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--legal-text-muted);
+  text-decoration: none;
+  padding: 0.45rem 0.85rem;
+  border-radius: 50px;
+  border: 1px solid var(--legal-line);
+  background: #fff;
+  transition: var(--legal-transition);
+}
+
+.legal-back:hover {
+  color: var(--legal-gold-deep);
+  border-color: rgba(212, 175, 55, 0.5);
+  transform: translateX(-2px);
+  box-shadow: var(--legal-shadow-sm);
+}
+
+.legal-back i {
+  font-size: 0.85em;
+  transition: transform 0.3s ease;
+}
+
+.legal-back:hover i {
+  transform: translateX(-2px);
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+.legal-header {
+  margin: 2rem 0 2.5rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--legal-font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--legal-gold-deep);
+  margin-bottom: 1rem;
+}
+
+.eyebrow span {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--legal-gold));
+}
+
+.legal-header h1 {
+  font-family: var(--legal-font-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--legal-ink);
+  margin: 0 0 0.85rem;
+}
+
+.legal-updated {
+  font-family: var(--legal-font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--legal-text-muted);
+  text-transform: uppercase;
+  margin: 0 0 1.25rem;
+}
+
+.legal-intro {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--legal-text);
+  max-width: 720px;
+  margin: 0;
+}
+
+/* =========================================
+   DRAFT ALERT
+   ========================================= */
+.legal-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.15rem 1.35rem;
+  margin: 2rem 0 3rem;
+  border-radius: 12px;
+  border-left: 3px solid var(--legal-gold);
+  background: linear-gradient(
+    180deg,
+    rgba(230, 200, 122, 0.1) 0%,
+    rgba(230, 200, 122, 0.04) 100%
+  );
+  color: var(--legal-ink-soft);
+  font-family: var(--legal-font-sans);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.legal-alert i {
+  flex: 0 0 auto;
+  color: var(--legal-gold-deep);
+  font-size: 1.15rem;
+  margin-top: 0.05rem;
+}
+
+.legal-alert strong {
+  color: var(--legal-ink);
+  font-weight: 700;
+}
+
+/* =========================================
+   SECTION LIST
+   ========================================= */
+.legal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.legal-block {
+  display: flex;
+  gap: 1.75rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--legal-line);
+  transition: var(--legal-transition);
+}
+
+.legal-block:first-child {
+  padding-top: 0;
+}
+
+.legal-block:last-child {
+  border-bottom: none;
+}
+
+.legal-block:hover {
+  padding-left: 0.35rem;
+}
+
+.legal-block-index {
+  flex: 0 0 auto;
+  font-family: var(--legal-font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--legal-gold);
+  line-height: 1;
+  min-width: 42px;
+  padding-top: 0.2rem;
+}
+
+.legal-block-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.legal-block-body h2 {
+  font-family: var(--legal-font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--legal-ink);
+  margin: 0 0 0.6rem;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+}
+
+.legal-block-body p {
+  font-family: var(--legal-font-sans);
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: var(--legal-text);
+  margin: 0;
+}
+
+/* =========================================
+   FOOTNOTE
+   ========================================= */
+.legal-footnote {
+  margin-top: 3rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--legal-line);
+  background: #fff;
+  font-family: var(--legal-font-sans);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--legal-text);
+}
+
+.legal-footnote p {
+  margin: 0;
+}
+
+.legal-footnote a {
+  color: var(--legal-gold-deep);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: var(--legal-transition);
+}
+
+.legal-footnote a:hover {
+  color: var(--legal-ink);
+  border-bottom-color: var(--legal-gold);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 767.98px) {
+  .legal-page {
+    padding: 2.25rem 0 3.5rem;
+  }
+
+  .legal-header {
+    margin: 1.5rem 0 2rem;
+  }
+
+  .legal-intro {
+    font-size: 1rem;
+  }
+
+  .legal-alert {
+    font-size: 0.88rem;
+    padding: 1rem 1.1rem;
+  }
+
+  .legal-block {
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.6rem 0;
+  }
+
+  .legal-block:hover {
+    padding-left: 0;
+  }
+
+  .legal-block-index {
+    font-size: 1.1rem;
+    padding-top: 0;
+  }
+
+  .legal-block-body h2 {
+    font-size: 1.2rem;
+  }
+
+  .legal-block-body p {
+    font-size: 0.93rem;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

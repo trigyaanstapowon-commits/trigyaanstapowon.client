@@ -1,0 +1,97 @@
+.trust-strip {
+  position: relative;
+  background: linear-gradient(160deg, #1a120b 0%, #120c07 100%);
+  color: #f5efe3;
+  padding: 3.5rem 0 2.5rem;
+  overflow: hidden;
+}
+
+.trust-strip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(230, 200, 122, 0.5), transparent);
+}
+
+.trust-strip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 800px;
+  height: 800px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(230, 200, 122, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.trust-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+
+@media (max-width: 767.98px) {
+  .trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+.trust-item {
+  padding: 1rem;
+  position: relative;
+}
+
+.trust-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -0.75rem;
+  top: 20%;
+  bottom: 20%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(230, 200, 122, 0.25), transparent);
+}
+
+@media (max-width: 767.98px) {
+  .trust-item:not(:last-child)::after {
+    display: none;
+  }
+}
+
+.trust-number {
+  font-family: var(--hm-font-serif, 'Fraunces', Georgia, serif);
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.05rem);
+  font-weight: 600;
+  color: #e6c87a;
+  line-height: 1;
+  margin-bottom: 0.55rem;
+  letter-spacing: -0.015em;
+}
+
+.trust-label {
+  font-family: var(--hm-font-sans, 'Manrope', system-ui, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #cdbfa8;
+  text-transform: uppercase;
+}
+
+.trust-footnote {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: 0.72rem;
+  color: #8a7c6a;
+  margin: 2rem 0 0;
+  letter-spacing: 0.02em;
+  font-style: italic;
+  font-family: var(--hm-font-serif, 'Fraunces', Georgia, serif);
+}

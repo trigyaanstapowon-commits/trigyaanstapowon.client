@@ -1,0 +1,213 @@
+/* =========================================
+   SECTION HEADING — Premium Gold / Serif
+   ========================================= */
+:root {
+  --sh-gold: #d4af37;
+  --sh-gold-soft: #e6c87a;
+  --sh-ink: #1a120b;
+  --sh-ink-soft: #3d2f22;
+  --sh-text: #5c4d3c;
+  --sh-text-light: #e9dfce;
+  --sh-text-light-muted: #c9bca6;
+  --sh-font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --sh-font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --sh-transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* =========================================
+   WRAPPER
+   ========================================= */
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 2.75rem;
+  position: relative;
+}
+
+.section-heading.text-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Size variants */
+.section-heading--sm {
+  max-width: 560px;
+  margin-bottom: 2rem;
+}
+
+.section-heading--lg {
+  max-width: 860px;
+  margin-bottom: 3.5rem;
+}
+
+/* =========================================
+   EYEBROW
+   ========================================= */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+  font-family: var(--sh-font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sh-gold);
+}
+
+.eyebrow-line {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--sh-gold) 100%
+  );
+  opacity: 0.75;
+}
+
+.eyebrow-line:last-child {
+  background: linear-gradient(
+    90deg,
+    var(--sh-gold) 0%,
+    transparent 100%
+  );
+}
+
+.eyebrow-text {
+  white-space: nowrap;
+}
+
+/* =========================================
+   TITLE
+   ========================================= */
+.section-heading__title {
+  font-family: var(--sh-font-serif);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--sh-ink);
+  margin: 0 0 1rem;
+  position: relative;
+  text-wrap: balance;
+}
+
+/* Gold underline accent under title (centered only) */
+.text-center .section-heading__title::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 1.25rem auto 0;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--sh-gold-soft) 0%,
+    var(--sh-gold) 100%
+  );
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
+}
+
+/* Left-aligned variant: underline sits under title left */
+.section-heading:not(.text-center) .section-heading__title::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 1.25rem 0 0;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--sh-gold-soft) 0%,
+    var(--sh-gold) 100%
+  );
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
+}
+
+/* Size variants for title */
+.section-heading--sm .section-heading__title {
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
+}
+
+.section-heading--lg .section-heading__title {
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.75rem);
+  line-height: 1.12;
+}
+
+/* =========================================
+   TEXT / SUBCOPY
+   ========================================= */
+.section-heading__text {
+  font-family: var(--sh-font-sans);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--sh-text);
+  margin: 0;
+  letter-spacing: 0.005em;
+}
+
+.section-heading--lg .section-heading__text {
+  font-size: 1.1rem;
+}
+
+.section-heading--sm .section-heading__text {
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   LIGHT VARIANT (for dark backgrounds)
+   ========================================= */
+.section-heading--light .section-heading__title {
+  color: var(--sh-text-light);
+}
+
+.section-heading--light .section-heading__text {
+  color: var(--sh-text-light-muted);
+}
+
+.section-heading--light .eyebrow {
+  color: var(--sh-gold-soft);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 575.98px) {
+  .section-heading {
+    margin-bottom: 2rem;
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    gap: 0.45rem;
+  }
+
+  .eyebrow-line {
+    width: 20px;
+  }
+
+  .section-heading__title::after {
+    margin-top: 1rem;
+  }
+
+  .section-heading__text {
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

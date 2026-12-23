@@ -1,0 +1,12 @@
+export { default as HeroSection } from './HeroSection.jsx';
+export { default as TrustStrip } from './TrustStrip.jsx';
+export { default as ProblemSection } from './ProblemSection.jsx';
+export { default as MethodSection } from './MethodSection.jsx';
+export { default as StoriesSection } from './StoriesSection.jsx';
+export { default as GuideSection } from './GuideSection.jsx';
+export { default as ModulesSection } from './ModulesSection.jsx';
+export { default as FitSection } from './FitSection.jsx';
+export { default as BookingBand } from './BookingBand.jsx';
+export { default as FAQSection } from './FAQSection.jsx';
+export { default as FinalCTA } from './FinalCTA.jsx';
+export { default as Reveal } from './Reveal.jsx';

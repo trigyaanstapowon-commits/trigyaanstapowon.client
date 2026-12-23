@@ -1,0 +1,114 @@
+.booking-band {
+  position: relative;
+  padding: 5rem 0;
+  background:
+    radial-gradient(ellipse at 75% 20%, rgba(230, 200, 122, 0.18), transparent 55%),
+    linear-gradient(135deg, #1a120b 0%, #120c07 100%);
+  color: #f5efe3;
+  overflow: hidden;
+}
+
+.booking-band::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(230, 200, 122, 0.5), transparent);
+}
+
+.booking-band-glow {
+  position: absolute;
+  bottom: -200px;
+  right: -120px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 200, 122, 0.2), transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.booking-band h2 {
+  font-family: var(--hm-font-serif, 'Fraunces', Georgia, serif);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.2rem);
+  line-height: 1.12;
+  color: #f5efe3;
+  margin: 0.5rem 0 1.1rem;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.booking-band h2 em {
+  font-style: italic;
+  color: #e6c87a;
+  font-weight: 500;
+}
+
+.booking-band p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #cdbfa8;
+  margin: 0;
+  max-width: 540px;
+}
+
+.band-price {
+  font-family: var(--hm-font-serif, 'Fraunces', Georgia, serif);
+  font-size: 2.65rem;
+  font-weight: 600;
+  color: #e6c87a;
+  line-height: 1;
+  margin-bottom: 1.25rem;
+}
+
+.band-price small {
+  font-family: var(--hm-font-sans, 'Manrope', system-ui, sans-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  color: #8a7c6a;
+  margin-left: 0.55rem;
+}
+
+.band-note {
+  color: #8a7c6a;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  font-style: italic;
+  font-family: var(--hm-font-serif, 'Fraunces', Georgia, serif);
+}
+
+.btn-band-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-family: var(--hm-font-sans, 'Manrope', system-ui, sans-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #1a120b !important;
+  background: linear-gradient(135deg, #e6c87a 0%, #d4af37 100%);
+  border: 1px solid transparent;
+  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-band-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 44px rgba(212, 175, 55, 0.55);
+  color: #1a120b !important;
+}
+
+.btn-band-cta i {
+  transition: transform 0.3s ease;
+}
+
+.btn-band-cta:hover i {
+  transform: translate(3px, -3px);
+}
