@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
   <head>
@@ -178,6 +177,42 @@
     />
 
     <!-- ================================================================ -->
+    <!-- META ATTRIBUTION EARLY CAPTURE (fbclid → _fbc)                   -->
+    <!-- Runs before React mounts so fbclid survives any redirect/SPA     -->
+    <!-- navigation and is available to the Pixel when it initializes.    -->
+    <!-- ================================================================ -->
+
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fbclid = params.get('fbclid');
+
+          if (!fbclid) return;
+
+          // Meta _fbc format: fb.1.<timestamp_ms>.<fbclid>
+          var fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+          var expires = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000);
+
+          var cookie =
+            '_fbc=' +
+            encodeURIComponent(fbc) +
+            '; expires=' +
+            expires.toUTCString() +
+            '; path=/; SameSite=Lax';
+
+          if (window.location.protocol === 'https:') {
+            cookie += '; Secure';
+          }
+
+          document.cookie = cookie;
+        } catch (e) {
+          // Silent — attribution is best-effort.
+        }
+      })();
+    </script>
+
+    <!-- ================================================================ -->
     <!-- ORGANIZATION STRUCTURED DATA                                     -->
     <!-- ================================================================ -->
 
@@ -233,17 +268,11 @@
 
     <!-- ================================================================ -->
     <!-- META PIXEL NOSCRIPT FALLBACK                                     -->
+    <!-- REMOVED: hardcoded prod Pixel fired on all domains (preview /   -->
+    <!-- localhost / netlify) and bypassed App.jsx's production gate.     -->
+    <!-- The Pixel is initialized by App.jsx only on the production       -->
+    <!-- hostname. No-JS users are not tracked to avoid polluting prod.   -->
     <!-- ================================================================ -->
-
-    <noscript>
-      <img
-        height="1"
-        width="1"
-        style="display:none"
-        src="https://www.facebook.com/tr?id=1070343082147423&ev=PageView&noscript=1"
-        alt=""
-      />
-    </noscript>
 
     <!-- ================================================================ -->
     <!-- JAVASCRIPT FALLBACK                                              -->

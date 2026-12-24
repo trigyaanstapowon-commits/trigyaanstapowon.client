@@ -70,10 +70,24 @@ export const adminBookings = {
 };
 
 /* =========================================================
-   VIDEOS (admin) — CRUD from admin dashboard
+   WEBSITE ANALYTICS (admin)
+   ========================================================= */
+export const adminAnalytics = {
+  stats: () => adminApi.get('/analytics/stats').then((r) => r.data),
+};
+
+/* =========================================================
+   WEBSITE ANALYTICS (public)
+   ========================================================= */
+export const publicAnalytics = {
+  trackView: (path) =>
+    publicApi.post('/analytics/view', { path }).then((r) => r.data),
+};
+
+/* =========================================================
+   VIDEOS (admin)
    ========================================================= */
 export const adminVideos = {
-  /* Standard JSON methods */
   list: () => adminApi.get('/videos').then((r) => r.data),
   get: (id) => adminApi.get(`/videos/${id}`).then((r) => r.data),
   create: (data) => adminApi.post('/videos', data).then((r) => r.data),
@@ -81,11 +95,9 @@ export const adminVideos = {
     adminApi.patch(`/videos/${id}`, data).then((r) => r.data),
   remove: (id) => adminApi.delete(`/videos/${id}`).then((r) => r.data),
 
-  /* Multipart methods (for file uploads) */
   createMultipart: (formData, onProgress) =>
     adminApi
       .post('/videos', formData, {
-        // 🚨 FORCE AXIOS TO DROP THE JSON HEADER AND ATTACH THE BOUNDARY
         headers: { 'Content-Type': undefined },
         timeout: 300000,
         onUploadProgress: onProgress,
@@ -95,7 +107,6 @@ export const adminVideos = {
   updateMultipart: (id, formData, onProgress) =>
     adminApi
       .patch(`/videos/${id}`, formData, {
-        // 🚨 FORCE AXIOS TO DROP THE JSON HEADER AND ATTACH THE BOUNDARY
         headers: { 'Content-Type': undefined },
         timeout: 300000,
         onUploadProgress: onProgress,
@@ -104,7 +115,7 @@ export const adminVideos = {
 };
 
 /* =========================================================
-   VIDEOS (public) — used by /stories page
+   VIDEOS (public)
    ========================================================= */
 export const publicVideos = {
   list: () => publicApi.get('/videos').then((r) => r.data),
@@ -136,7 +147,7 @@ export const publicBlogs = {
 };
 
 /* =========================================================
-   ADMIN USERS (superadmin only) — manage other admins
+   ADMIN USERS (superadmin only)
    ========================================================= */
 export const adminUsers = {
   list: () => adminApi.get('/users').then((r) => r.data),
@@ -152,18 +163,14 @@ export const adminUsers = {
 };
 
 /* =========================================================
-   CONVENIENCE HELPERS — parse current admin from JWT
+   CONVENIENCE HELPERS
    ========================================================= */
 export function getCurrentAdmin() {
   const token = localStorage.getItem(TOKEN_KEY);
   if (!token) return null;
-
   try {
     const payload = JSON.parse(atob(token.split('.')[1]));
-    return {
-      _id: payload.sub,
-      role: payload.role,
-    };
+    return { _id: payload.sub, role: payload.role };
   } catch {
     return null;
   }

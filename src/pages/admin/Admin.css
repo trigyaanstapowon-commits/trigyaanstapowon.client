@@ -18,6 +18,7 @@
   --ad-shadow-lg: 0 20px 50px rgba(26, 18, 11, 0.12);
   --ad-font-serif: 'Fraunces', 'Playfair Display', Georgia, serif;
   --ad-font-sans: 'Manrope', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --ad-font-num: 'Inter', 'DM Sans', system-ui, -apple-system, sans-serif;
 }
 
 /* =========================================
@@ -347,7 +348,6 @@
   white-space: nowrap;
 }
 
-/* Superadmin badge */
 .admin-role-badge {
   display: inline-flex;
   align-items: center;
@@ -440,7 +440,7 @@
 }
 
 /* =========================================
-   DASHBOARD
+   DASHBOARD — crisp numbers
    ========================================= */
 .admin-stats-grid {
   display: grid;
@@ -486,6 +486,10 @@
   font-size: 1.8rem;
   font-weight: 600;
   color: var(--ad-ink);
+  /* Crisp aligned numbers */
+  font-family: var(--ad-font-num);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
 }
 
 .tone-gold i   { color: var(--ad-gold-deep); }
@@ -515,17 +519,19 @@
 }
 
 .admin-revenue-card h2 {
-  font-family: var(--ad-font-serif);
+  font-family: var(--ad-font-num);
   font-size: 2.4rem;
   font-weight: 600;
   color: var(--ad-gold-soft);
   margin: 0;
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .admin-revenue-card small {
   font-size: 0.82rem;
   color: #a8987f;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .admin-revenue-card i {
@@ -584,6 +590,8 @@
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--ad-ink-soft);
+  font-family: var(--ad-font-num);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .admin-bar-label {
@@ -661,7 +669,8 @@
   background: var(--ad-surface);
   border-radius: 16px;
   border: 1px solid var(--ad-line);
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   box-shadow: var(--ad-shadow-sm);
 }
 
@@ -684,6 +693,7 @@
   text-transform: uppercase;
   color: var(--ad-ink-soft);
   border-bottom: 1px solid var(--ad-line);
+  white-space: nowrap;
 }
 
 .admin-table td {
@@ -698,6 +708,13 @@
 
 .admin-table tbody tr:last-child td {
   border-bottom: none;
+}
+
+/* Numbers in table */
+.admin-table td:nth-child(4),
+.admin-table td:nth-child(5) {
+  font-family: var(--ad-font-num);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .admin-badge {
@@ -723,6 +740,7 @@
   align-items: center;
   gap: 1rem;
   margin-top: 1.5rem;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .admin-pagination button {
@@ -751,6 +769,7 @@
 .admin-pagination span {
   font-size: 0.85rem;
   color: var(--ad-muted);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .admin-empty {
@@ -840,11 +859,6 @@
   .admin-table td {
     padding: 0.75rem 0.6rem;
     font-size: 0.8rem;
-  }
-
-  .admin-table th:nth-child(5),
-  .admin-table td:nth-child(5) {
-    display: none;
   }
 
   .admin-revenue-card {
@@ -964,11 +978,12 @@
 }
 
 .admin-summary-value {
-  font-family: var(--ad-font-serif);
+  font-family: var(--ad-font-num);
   font-size: 1.4rem;
   font-weight: 600;
   color: var(--ad-ink);
   letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .admin-summary-revenue .admin-summary-value {
@@ -1110,6 +1125,7 @@
   color: #fff;
   font-size: 0.7rem;
   border-radius: 4px;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .admin-video-draft {
@@ -1154,6 +1170,7 @@
   gap: 1rem;
   font-size: 0.75rem;
   color: var(--ad-muted);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .admin-video-actions {
@@ -1457,6 +1474,7 @@
   font-weight: 700;
   color: var(--ad-ink);
   letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .admin-field-hint i.bi-arrow-repeat {
@@ -1612,7 +1630,7 @@
 }
 
 /* =========================================
-   ADMIN USERS — NEW
+   ADMIN USERS
    ========================================= */
 .admin-users-list {
   display: flex;
@@ -1704,6 +1722,7 @@
   gap: 1rem;
   font-size: 0.75rem;
   color: var(--ad-muted);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .admin-user-meta i {
@@ -1754,5 +1773,71 @@
   .admin-user-meta {
     flex-direction: column;
     gap: 0.35rem;
+  }
+}
+
+/* =========================================
+   COMPACT BOOKINGS TABLE OVERRIDES
+   ========================================= */
+.admin-table-compact th,
+.admin-table-compact td {
+  padding: 0.55rem 0.65rem !important;
+}
+
+.admin-table-compact td {
+  line-height: 1.35;
+  vertical-align: top;
+}
+
+.admin-table-compact th {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.admin-table-compact .admin-badge {
+  font-size: 0.66rem;
+  padding: 0.22rem 0.55rem;
+}
+
+.admin-table-compact .admin-view-btn {
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--ad-line);
+  background: var(--ad-surface);
+  color: var(--ad-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-table-compact .admin-view-btn:hover {
+  border-color: var(--ad-gold);
+  color: var(--ad-gold-deep);
+  background: rgba(212, 175, 55, 0.06);
+}
+
+.admin-table-compact .admin-quiz-badge {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--ad-gold-deep);
+  display: inline-block;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-table-compact .admin-quiz-empty {
+  color: var(--ad-muted);
+  font-size: 0.75rem;
+}
+
+/* Keep compact table readable on phones */
+@media (max-width: 600px) {
+  .admin-table-compact th,
+  .admin-table-compact td {
+    padding: 0.45rem 0.5rem !important;
+    font-size: 0.75rem !important;
   }
 }

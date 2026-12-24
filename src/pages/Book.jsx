@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
@@ -14,6 +14,11 @@ const API = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 /*  WHATSAPP COMMUNITY LINK                                                   */
 /* -------------------------------------------------------------------------- */
 const WHATSAPP_LINK = 'https://chat.whatsapp.com/JZJS53GazQQ3x0yEo3ix2U';
+
+// Set VITE_WHATSAPP_BUSINESS_NUMBER in Vercel and client/.env.
+// Format: country code + number, digits only (example: 919876543210).
+const WHATSAPP_BUSINESS_NUMBER =
+  import.meta.env.VITE_WHATSAPP_BUSINESS_NUMBER || '';
 
 /* -------------------------------------------------------------------------- */
 /*  STATIC DATA                                                               */
@@ -61,6 +66,34 @@ function isValidPhone(phone) {
 }
 
 /* -------------------------------------------------------------------------- */
+/*  META ATTRIBUTION HELPERS                                                  */
+/* -------------------------------------------------------------------------- */
+
+// Read Meta attribution cookies at the time of booking/payment. App.jsx
+// creates _fbc from fbclid when the click ID is available in the URL.
+function getMetaAttribution() {
+  const readCookie = (name) => {
+    if (typeof document === 'undefined') return '';
+    const prefix = `${name}=`;
+    const item = document.cookie
+      .split('; ')
+      .find((cookie) => cookie.startsWith(prefix));
+    return item ? decodeURIComponent(item.slice(prefix.length)) : '';
+  };
+
+  const params =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search)
+      : new URLSearchParams();
+
+  return {
+    fbclid: params.get('fbclid') || '',
+    fbc: readCookie('_fbc'),
+    fbp: readCookie('_fbp'),
+  };
+}
+
+/* -------------------------------------------------------------------------- */
 /*  RAZORPAY SCRIPT LOADER                                                    */
 /* -------------------------------------------------------------------------- */
 function loadRazorpayScript() {
@@ -94,6 +127,83 @@ export default function Book() {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const [bookingId, setBookingId] = useState('');
+  const [verifiedPayment, setVerifiedPayment] = useState(null);
+  const purchaseTrackedRef = useRef(false);
+
+  // ✅ FIX: Purchase event is now fired from a dedicated effect that only
+  // runs once `verifiedPayment` is set (i.e. after backend verification).
+  // This guarantees the event fires exactly once, after successful payment,
+  // and survives React StrictMode / re-renders.
+  useEffect(() => {
+    if (!verifiedPayment) return;
+    if (purchaseTrackedRef.current) return;
+    if (typeof window.fbq !== 'function') return;
+
+    const paymentId = verifiedPayment.paymentId || '';
+    const orderId = verifiedPayment.orderId || '';
+
+    if (!paymentId) {
+      console.warn('[Meta Pixel] Purchase not tracked: missing paymentId');
+      return;
+    }
+
+    purchaseTrackedRef.current = true;
+
+    window.fbq(
+      'track',
+      'Purchase',
+      {
+        value: 199,
+        currency: 'INR',
+        content_type: 'product',
+        content_ids: [orderId || paymentId],
+        order_id: orderId,
+      },
+      {
+        eventID: `purchase_${paymentId}`,
+      }
+    );
+  }, [verifiedPayment]);
+
+  // After successful backend verification, open the business WhatsApp chat
+  // in the same tab after 5 seconds. The customer still presses Send.
+  useEffect(() => {
+    if (status !== 'success' || !verifiedPayment || !WHATSAPP_BUSINESS_NUMBER) {
+      return undefined;
+    }
+
+    const message = [
+      'Hello Trigyaans Tapowon Team,',
+      '',
+      'My booking payment has been completed successfully.',
+      '',
+      'BOOKING DETAILS',
+      `Name: ${verifiedPayment.customer?.name || form.name}`,
+      `Email: ${verifiedPayment.customer?.email || form.email}`,
+      `Phone: ${verifiedPayment.customer?.phone || form.phone}`,
+      `Booking ID: ${verifiedPayment.bookingId || bookingId || 'Not available'}`,
+      '',
+      'PAYMENT DETAILS',
+      'Payment Status: SUCCESSFUL',
+      `Payment ID: ${verifiedPayment.paymentId}`,
+      `Order ID: ${verifiedPayment.orderId}`,
+      `Amount Paid: ₹${Number(verifiedPayment.amountRupees || 199).toFixed(2)}`,
+      `Payment Date: ${verifiedPayment.paidAt || new Date().toLocaleString('en-IN')}`,
+      '',
+      'Please confirm my booking.',
+      '',
+      'Thank you.'
+    ].join('\\n');
+
+    const whatsappUrl =
+      `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    const timer = window.setTimeout(() => {
+      window.location.assign(whatsappUrl);
+    }, 5000);
+
+    return () => window.clearTimeout(timer);
+  }, [status, verifiedPayment, form.name, form.email, form.phone, bookingId]);
 
   const update = (e) => {
     const { name, type, value, checked } = e.target;
@@ -159,7 +269,7 @@ export default function Book() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (step === 2 && validateStep2()) {
       setStep(3);
-      
+
       // Meta Pixel: Track that user reached the checkout step
       if (window.fbq) {
         window.fbq('track', 'InitiateCheckout', {
@@ -198,6 +308,9 @@ export default function Book() {
             email: form.email,
             phone: form.phone,
           },
+          // Forward browser attribution for backend records / optional CAPI use.
+          // The backend must explicitly persist/use these fields if required.
+          metaAttribution: getMetaAttribution(),
         }),
       });
 
@@ -213,13 +326,27 @@ export default function Book() {
         throw new Error(data.message || 'Payment verification failed');
       }
 
-      // Meta Pixel: Track successful Purchase
-      if (window.fbq) {
-        window.fbq('track', 'Purchase', {
-          value: 199,
-          currency: 'INR',
-        });
-      }
+      // ✅ FIX: Only store verified payment data. The Purchase event is
+      // fired by the dedicated useEffect above, not inline here.
+      setVerifiedPayment({
+        ...data,
+        bookingId: data.bookingId || bookingIdFromServer,
+        customer: data.customer || {
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+        },
+        amountRupees:
+          data.amountRupees ??
+          (Number(data.amountPaise ?? 19900) / 100),
+        paidAt: data.paidAt || new Date().toLocaleString('en-IN'),
+        // ✅ FIX: Ensure paymentId and orderId are always present on the
+        // verifiedPayment object so the Purchase effect can rely on them.
+        paymentId:
+          data.paymentId || response.razorpay_payment_id || '',
+        orderId:
+          data.orderId || response.razorpay_order_id || '',
+      });
 
       setStatus('success');
     } catch (err) {
@@ -380,9 +507,15 @@ export default function Book() {
               <h3>Payment successful!</h3>
 
               <p>
-                Your discovery call payment has been received. The team will
-                contact you shortly to arrange a time.
+                Your discovery call payment has been received and verified.
+                The team will contact you shortly to arrange a time.
               </p>
+
+              {WHATSAPP_BUSINESS_NUMBER && (
+                <p style={{ marginTop: '0.75rem', color: '#15803d', fontWeight: 600 }}>
+                  Opening WhatsApp in 5 seconds…
+                </p>
+              )}
 
               <div
                 style={{
@@ -441,10 +574,66 @@ export default function Book() {
                     fontFamily: "'Manrope', system-ui, sans-serif",
                   }}
                 >
-                  Please take a <strong>screenshot</strong> of this payment
-                  confirmation page and send it to us on WhatsApp so we can
-                  verify your booking and share the next steps.
+                  Your payment has been verified. We are preparing a WhatsApp
+                  confirmation message with your booking and payment details.
+                  WhatsApp will open automatically in 5 seconds. Please review
+                  the message and press <strong>Send</strong>.
                 </p>
+
+                {WHATSAPP_BUSINESS_NUMBER && verifiedPayment && (
+                  <a
+                    href={`https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${encodeURIComponent([
+                      'Hello Trigyaans Tapowon Team,',
+                      '',
+                      'My booking payment has been completed successfully.',
+                      '',
+                      'BOOKING DETAILS',
+                      `Name: ${verifiedPayment.customer?.name || form.name}`,
+                      `Email: ${verifiedPayment.customer?.email || form.email}`,
+                      `Phone: ${verifiedPayment.customer?.phone || form.phone}`,
+                      `Booking ID: ${verifiedPayment.bookingId || bookingId || 'Not available'}`,
+                      '',
+                      'PAYMENT DETAILS',
+                      'Payment Status: SUCCESSFUL',
+                      `Payment ID: ${verifiedPayment.paymentId}`,
+                      `Order ID: ${verifiedPayment.orderId}`,
+                      `Amount Paid: ₹${Number(verifiedPayment.amountRupees || 199).toFixed(2)}`,
+                      `Payment Date: ${verifiedPayment.paidAt || new Date().toLocaleString('en-IN')}`,
+                      '',
+                      'Please confirm my booking.',
+                      '',
+                      'Thank you.'
+                    ].join('\\n'))}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '0.5rem',
+                      width: '100%',
+                      marginBottom: '0.75rem',
+                      padding: '0.95rem 1.5rem',
+                      borderRadius: 50,
+                      background: '#128C7E',
+                      color: '#fff',
+                      fontFamily: "'Manrope', system-ui, sans-serif",
+                      fontSize: '0.95rem',
+                      fontWeight: 700,
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <i className="bi bi-whatsapp" aria-hidden="true" />
+                    Send payment confirmation
+                  </a>
+                )}
+
+                {!WHATSAPP_BUSINESS_NUMBER && (
+                  <p style={{ margin: '0 0 1rem', color: '#166534', fontSize: '0.82rem' }}>
+                    Add VITE_WHATSAPP_BUSINESS_NUMBER to your Vercel environment
+                    variables to enable automatic WhatsApp payment confirmation.
+                  </p>
+                )}
 
                 <a
                   href={WHATSAPP_LINK}
@@ -482,7 +671,7 @@ export default function Book() {
                     textAlign: 'center',
                   }}
                 >
-                  Send your payment screenshot after joining ✨
+                  WhatsApp requires you to press Send to share the confirmation. ✨
                 </p>
               </div>
 

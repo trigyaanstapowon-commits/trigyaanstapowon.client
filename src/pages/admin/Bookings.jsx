@@ -15,15 +15,16 @@ function formatINR(paise) {
   return `₹${(paise / 100).toLocaleString('en-IN')}`;
 }
 
-function formatDate(iso) {
+function formatDateShort(iso) {
+  if (!iso) return '—';
   return new Date(iso).toLocaleDateString('en-IN', {
     day: '2-digit',
     month: 'short',
-    year: 'numeric',
   });
 }
 
 function formatDateTime(iso) {
+  if (!iso) return '—';
   return new Date(iso).toLocaleString('en-IN', {
     day: '2-digit',
     month: 'short',
@@ -60,7 +61,7 @@ export default function Bookings() {
   }, [page, status, search]);
 
   /* ----------------------------------------------------------------------- */
-  /*  EXPORT TO EXCEL — now includes quiz answers                            */
+  /*  EXPORT TO EXCEL                                                        */
   /* ----------------------------------------------------------------------- */
   async function exportToExcel() {
     try {
@@ -118,7 +119,6 @@ export default function Bookings() {
         .filter((r) => r['Payment Status'] === 'paid')
         .reduce((sum, r) => sum + (r['Amount Paid (₹)'] || 0), 0);
 
-      // Count quiz response distribution
       const areaCounts = {};
       rows.forEach((r) => {
         const area = r['Q1 · Area of Focus'];
@@ -174,8 +174,12 @@ export default function Bookings() {
 
   return (
     <div className="admin-bookings">
-      <div className="admin-bookings-toolbar">
-        <div className="admin-tabs">
+      {/* ============ TOOLBAR ============ */}
+      <div
+        className="admin-bookings-toolbar"
+        style={{ flexWrap: 'wrap', gap: '0.5rem' }}
+      >
+        <div className="admin-tabs" style={{ flexWrap: 'wrap' }}>
           {STATUSES.map((s) => (
             <button
               key={s.value}
@@ -190,16 +194,20 @@ export default function Bookings() {
           ))}
         </div>
 
-        <div className="admin-toolbar-right">
+        <div
+          className="admin-toolbar-right"
+          style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}
+        >
           <input
             type="search"
-            placeholder="Search by name, email, phone…"
+            placeholder="Search name, email, phone…"
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
               setPage(1);
             }}
             className="admin-search"
+            style={{ maxWidth: 220 }}
           />
 
           <button
@@ -220,7 +228,7 @@ export default function Bookings() {
             ) : (
               <>
                 <i className="bi bi-file-earmark-excel" aria-hidden="true" />
-                Export to Excel
+                Excel
               </>
             )}
           </button>
@@ -237,48 +245,94 @@ export default function Bookings() {
       {!loading && !error && items.length > 0 && (
         <>
           <div className="admin-table-wrap">
-            <table className="admin-table">
+            <table
+              className="admin-table admin-table-compact"
+              style={{ fontSize: '0.82rem', tableLayout: 'auto', width: '100%' }}
+            >
               <thead>
                 <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Phone</th>
-                  <th>Area of Focus</th>
-                  <th>Status</th>
-                  <th>Amount</th>
-                  <th>Created</th>
-                  <th></th>
+                  <th style={{ minWidth: 140 }}>Name / Contact</th>
+                  <th style={{ minWidth: 100 }}>Area of Focus</th>
+                  <th style={{ minWidth: 80 }}>Status</th>
+                  <th style={{ minWidth: 70 }}>Amount</th>
+                  <th style={{ minWidth: 60 }}>Created</th>
+                  <th style={{ width: 36 }}></th>
                 </tr>
               </thead>
               <tbody>
                 {items.map((b) => (
-                  <tr key={b._id}>
-                    <td>{b.name}</td>
-                    <td>{b.email}</td>
-                    <td>{b.phone}</td>
+                  <tr key={b._id} style={{ verticalAlign: 'top' }}>
+                    <td>
+                      <div
+                        style={{
+                          fontWeight: 600,
+                          color: '#1a120b',
+                          lineHeight: 1.2,
+                        }}
+                      >
+                        {b.name}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: '0.72rem',
+                          color: '#8a7c6a',
+                          lineHeight: 1.35,
+                          marginTop: 2,
+                        }}
+                      >
+                        {b.email}
+                        {b.phone ? (
+                          <>
+                            <br />
+                            {b.phone}
+                          </>
+                        ) : null}
+                      </div>
+                    </td>
                     <td>
                       {b.quizAnswers?.stuckArea ? (
-                        <span className="admin-quiz-badge">
-                          {b.quizAnswers.stuckArea.length > 30
-                            ? `${b.quizAnswers.stuckArea.slice(0, 30)}…`
-                            : b.quizAnswers.stuckArea}
+                        <span
+                          className="admin-quiz-badge"
+                          title={b.quizAnswers.stuckArea}
+                          style={{
+                            display: 'inline-block',
+                            maxWidth: 110,
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {b.quizAnswers.stuckArea}
                         </span>
                       ) : (
                         <span className="admin-quiz-empty">—</span>
                       )}
                     </td>
                     <td>
-                      <span className={`admin-badge badge-${b.paymentStatus}`}>
+                      <span
+                        className={`admin-badge badge-${b.paymentStatus}`}
+                      >
                         {b.paymentStatus}
                       </span>
                     </td>
-                    <td>{b.amountPaid ? formatINR(b.amountPaid) : '—'}</td>
-                    <td>{formatDate(b.createdAt)}</td>
+                    <td
+                      style={{
+                        whiteSpace: 'nowrap',
+                        fontWeight: 600,
+                        color: '#1a120b',
+                      }}
+                    >
+                      {b.amountPaid ? formatINR(b.amountPaid) : '—'}
+                    </td>
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      {formatDateShort(b.createdAt)}
+                    </td>
                     <td>
                       <button
                         className="admin-view-btn"
                         onClick={() => setSelectedBooking(b)}
                         title="View full details"
+                        style={{ padding: '0.2rem 0.4rem' }}
                       >
                         <i className="bi bi-eye" aria-hidden="true" />
                       </button>
@@ -289,12 +343,18 @@ export default function Bookings() {
             </table>
           </div>
 
-          {/* ============================================================ */}
-          {/* SUMMARY BAR                                                   */}
-          {/* ============================================================ */}
-          <div className="admin-summary-bar">
+          {/* ============ SUMMARY BAR ============ */}
+          <div
+            className="admin-summary-bar"
+            style={{
+              flexWrap: 'wrap',
+              gap: '0.5rem',
+              fontSize: '0.82rem',
+              padding: '0.75rem 1rem',
+            }}
+          >
             <div className="admin-summary-item">
-              <span className="admin-summary-label">Total (this view)</span>
+              <span className="admin-summary-label">Total (view)</span>
               <span className="admin-summary-value">{meta.total}</span>
             </div>
             <div className="admin-summary-item">
@@ -302,7 +362,7 @@ export default function Bookings() {
               <span className="admin-summary-value">{pagePaid}</span>
             </div>
             <div className="admin-summary-item">
-              <span className="admin-summary-label">Quiz completed (page)</span>
+              <span className="admin-summary-label">Quiz done</span>
               <span className="admin-summary-value">
                 {pageQuizCount} / {items.length}
               </span>
@@ -315,7 +375,11 @@ export default function Bookings() {
             </div>
           </div>
 
-          <div className="admin-pagination">
+          {/* ============ PAGINATION ============ */}
+          <div
+            className="admin-pagination"
+            style={{ fontSize: '0.82rem', padding: '0.5rem 0' }}
+          >
             <button
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
@@ -323,7 +387,7 @@ export default function Bookings() {
               ← Prev
             </button>
             <span>
-              Page {page} of {meta.totalPages} · {meta.total} total
+              Page {page} / {meta.totalPages} · {meta.total} total
             </span>
             <button
               disabled={page >= meta.totalPages}
@@ -335,9 +399,7 @@ export default function Bookings() {
         </>
       )}
 
-      {/* ============================================================ */}
-      {/* BOOKING DETAIL MODAL                                          */}
-      {/* ============================================================ */}
+      {/* ============ BOOKING DETAIL MODAL ============ */}
       {selectedBooking && (
         <div
           className="admin-booking-modal-backdrop"
@@ -351,7 +413,8 @@ export default function Bookings() {
               <div>
                 <h3>Booking details</h3>
                 <p className="admin-booking-modal-sub">
-                  {selectedBooking.name} · {formatDateTime(selectedBooking.createdAt)}
+                  {selectedBooking.name} ·{' '}
+                  {formatDateTime(selectedBooking.createdAt)}
                 </p>
               </div>
               <button
@@ -364,9 +427,10 @@ export default function Bookings() {
             </div>
 
             <div className="admin-booking-modal-body">
-              {/* Status badge */}
               <div className="admin-booking-modal-row">
-                <span className="admin-booking-modal-label">Payment status</span>
+                <span className="admin-booking-modal-label">
+                  Payment status
+                </span>
                 <span
                   className={`admin-badge badge-${selectedBooking.paymentStatus}`}
                 >
@@ -374,7 +438,6 @@ export default function Bookings() {
                 </span>
               </div>
 
-              {/* Personal info */}
               <div className="admin-booking-modal-section">
                 <h4>
                   <i className="bi bi-person" aria-hidden="true" /> Personal info
@@ -382,15 +445,21 @@ export default function Bookings() {
                 <div className="admin-booking-detail-grid">
                   <div>
                     <span className="detail-label">Name</span>
-                    <span className="detail-value">{selectedBooking.name || '—'}</span>
+                    <span className="detail-value">
+                      {selectedBooking.name || '—'}
+                    </span>
                   </div>
                   <div>
                     <span className="detail-label">Email</span>
-                    <span className="detail-value">{selectedBooking.email || '—'}</span>
+                    <span className="detail-value">
+                      {selectedBooking.email || '—'}
+                    </span>
                   </div>
                   <div>
                     <span className="detail-label">Phone</span>
-                    <span className="detail-value">{selectedBooking.phone || '—'}</span>
+                    <span className="detail-value">
+                      {selectedBooking.phone || '—'}
+                    </span>
                   </div>
                   <div>
                     <span className="detail-label">Preferred time</span>
@@ -402,12 +471,13 @@ export default function Bookings() {
                 {selectedBooking.message && (
                   <div style={{ marginTop: '0.75rem' }}>
                     <span className="detail-label">Message</span>
-                    <p className="detail-message">{selectedBooking.message}</p>
+                    <p className="detail-message">
+                      {selectedBooking.message}
+                    </p>
                   </div>
                 )}
               </div>
 
-              {/* Quiz answers */}
               <div className="admin-booking-modal-section admin-booking-quiz">
                 <h4>
                   <i className="bi bi-question-circle" aria-hidden="true" />{' '}
@@ -418,17 +488,13 @@ export default function Bookings() {
                 selectedBooking.quizAnswers?.investmentRange ? (
                   <div className="admin-quiz-answers">
                     <div className="admin-quiz-answer">
-                      <span className="admin-quiz-q">
-                        1. Area of focus
-                      </span>
+                      <span className="admin-quiz-q">1. Area of focus</span>
                       <span className="admin-quiz-a">
                         {selectedBooking.quizAnswers?.stuckArea || '—'}
                       </span>
                     </div>
                     <div className="admin-quiz-answer">
-                      <span className="admin-quiz-q">
-                        2. Pattern duration
-                      </span>
+                      <span className="admin-quiz-q">2. Pattern duration</span>
                       <span className="admin-quiz-a">
                         {selectedBooking.quizAnswers?.patternDuration || '—'}
                       </span>
@@ -449,7 +515,6 @@ export default function Bookings() {
                 )}
               </div>
 
-              {/* Payment info */}
               <div className="admin-booking-modal-section">
                 <h4>
                   <i className="bi bi-credit-card" aria-hidden="true" /> Payment
