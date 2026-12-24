@@ -14,6 +14,7 @@ export default function AdminLayout({ admin, children }) {
     { to: '/admin/bookings', label: 'Bookings', icon: 'bi-calendar-check' },
     { to: '/admin/videos', label: 'Videos', icon: 'bi-camera-video' },
     { to: '/admin/blogs', label: 'Blog', icon: 'bi-journal-text' },
+    { to: '/admin/settings', label: 'Settings', icon: 'bi-gear' },
   ];
 
   /* Superadmin-only nav items */

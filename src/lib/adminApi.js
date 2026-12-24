@@ -176,6 +176,14 @@ export function getCurrentAdmin() {
   }
 }
 
+/* =========================================================
+   SITE SETTINGS (admin)
+   ========================================================= */
+export const adminSettings = {
+  get: () => adminApi.get('/settings').then((r) => r.data),
+  update: (data) => adminApi.patch('/settings', data).then((r) => r.data),
+};
+
 export function isSuperAdmin() {
   const current = getCurrentAdmin();
   return current?.role === 'superadmin';

@@ -28,6 +28,7 @@ import AdminLayout from './components/admin/AdminLayout.jsx';
 import ProtectedRoute from './components/admin/ProtectedRoute.jsx';
 
 import { publicAnalytics } from './lib/adminApi';
+import AdminSettings from './pages/admin/Settings.jsx';
 
 import './App.css';
 
@@ -542,7 +543,16 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-
+         <Route
+  path="/admin/settings"
+  element={
+    <ProtectedRoute>
+      <AdminLayout>
+        <AdminSettings />
+      </AdminLayout>
+    </ProtectedRoute>
+  }
+/>
         {/* ============ 404 ============ */}
 
         <Route path="*" element={<NotFound />} />
